@@ -1,0 +1,363 @@
+/* ==========================================================================
+   AURA BOUTIQUE - Global Design System & Variables
+   Palette: Soft Cream, Charcoal, Muted Rose, Metallic Gold Accents
+   Typography: Playfair Display / Cormorant Garamond + Plus Jakarta Sans
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --bg-main: #FAF8F5;          /* Soft Cream / Ivory */
+  --bg-surface: #FFFFFF;       /* Pure White Card Background */
+  --bg-subtle: #F4EFEB;        /* Subtle Warm Ivory */
+  --bg-muted: #ECE5DE;         /* Borders & Dividers */
+  
+  --text-main: #242120;        /* Charcoal / Dark Espresso */
+  --text-secondary: #5C534E;   /* Warm Gray Body Text */
+  --text-muted: #8C827A;       /* Subtle Text / Placeholders */
+  --text-inverse: #FAF8F5;     /* Text on Dark */
+  
+  --accent-rose: #C98A8A;      /* Muted Rose / Dusty Pink */
+  --accent-rose-light: #F7EEEE;/* Very Light Rose Tint */
+  --accent-rose-dark: #A86B6B; /* Deep Rose for Hover */
+  
+  --accent-gold: #C5A265;      /* Subtle Metallic Gold */
+  --accent-gold-light: #FAF3E7;/* Soft Gold Wash */
+  --accent-gold-dark: #A58448; /* Antique Gold */
+  
+  --status-success: #3E8E62;
+  --status-warning: #D48C2B;
+  --status-info: #4679A8;
+  --status-danger: #B84747;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  /* Radii & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 2px 8px rgba(36, 33, 32, 0.04);
+  --shadow-md: 0 8px 24px rgba(36, 33, 32, 0.08);
+  --shadow-lg: 0 16px 40px rgba(36, 33, 32, 0.12);
+  --shadow-gold: 0 4px 20px rgba(197, 162, 101, 0.25);
+  
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* Layout */
+  --header-height: 80px;
+  --container-max: 1320px;
+}
+
+/* Reset & Base Setup */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+button {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+/* Layout Container */
+.container {
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Typography Helpers */
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.text-gold {
+  color: var(--accent-gold);
+}
+
+.text-rose {
+  color: var(--accent-rose);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* Section Common Styling */
+.section {
+  padding: 80px 0;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 50px auto;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+/* Common Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 28px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-smooth);
+}
+
+.btn-primary {
+  background-color: var(--text-main);
+  color: var(--text-inverse);
+  border: 1px solid var(--text-main);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-rose-dark);
+  border-color: var(--accent-rose-dark);
+  box-shadow: 0 6px 20px rgba(168, 107, 107, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--text-main);
+}
+
+.btn-secondary:hover {
+  background-color: var(--text-main);
+  color: var(--text-inverse);
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #D4AF37 0%, #C5A265 100%);
+  color: #FFFFFF;
+  border: none;
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #C5A265 0%, #B89249 100%);
+  transform: translateY(-2px);
+}
+
+.btn-rose {
+  background-color: var(--accent-rose);
+  color: #FFFFFF;
+}
+
+.btn-rose:hover {
+  background-color: var(--accent-rose-dark);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.775rem;
+  letter-spacing: 1px;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: var(--radius-full);
+}
+
+.badge-gold {
+  background-color: var(--accent-gold-light);
+  color: var(--accent-gold-dark);
+}
+
+.badge-rose {
+  background-color: var(--accent-rose-light);
+  color: var(--accent-rose-dark);
+}
+
+.badge-dark {
+  background-color: var(--text-main);
+  color: var(--text-inverse);
+}
+
+.badge-success {
+  background-color: #E8F5E9;
+  color: #2E7D32;
+}
+
+/* Toast Notifications */
+#toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background-color: var(--text-main);
+  color: var(--text-inverse);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.9rem;
+  transform: translateX(120%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s;
+  opacity: 0;
+  border-left: 4px solid var(--accent-gold);
+}
+
+.toast.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.toast.toast-rose {
+  border-left-color: var(--accent-rose);
+}
+
+.toast.toast-success {
+  border-left-color: var(--status-success);
+}
+
+/* Global Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(36, 33, 32, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-smooth);
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transform: scale(0.95) translateY(15px);
+  transition: all var(--transition-smooth);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-backdrop.active .modal-card {
+  transform: scale(1) translateY(0);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
+  z-index: 10;
+  transition: all var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+  background-color: var(--accent-rose);
+  color: #FFF;
+}

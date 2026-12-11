@@ -1,0 +1,21 @@
+{
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}",
+    "${workspaceFolder}/backend",
+    "./backend"
+  ],
+  "python.autoComplete.extraPaths": [
+    "${workspaceFolder}",
+    "${workspaceFolder}/backend",
+    "./backend"
+  ],
+  "python.defaultInterpreterPath": "C:\\Users\\Manikandan.S\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+  "python.analysis.typeCheckingMode": "off",
+  "python.analysis.diagnosticSeverityOverrides": {
+    "reportMissingImports": "none",
+    "reportMissingModuleSource": "none",
+    "reportUndefinedVariable": "warning",
+    "reportUnusedImport": "information",
+    "reportUnusedVariable": "information"
+  }
+}
